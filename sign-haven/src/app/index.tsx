@@ -1,9 +1,20 @@
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+
+import { CourseNode } from "@/components/map/course-nod";
+import { courses } from "@/data/courses";
+
+// TODO: Home screen — the course map.
+//   3. Later: read saved progress (SQLite) to mark courses completed/locked.
+// Quick test before the map exists: temporarily render
+//   <TrueFalse question={...} onComplete={(ok) => console.log(ok)} />
+// here with a hard-coded question to see the component on your phone.
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Sign haven</Text>
+      <ScrollView style={styles.courseMap}>
+        {courses.map((course) => <CourseNode key={course.id} course={course} />)}
+      </ScrollView>
     </View>
   );
 }
@@ -14,4 +25,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  courseMap: {
+    paddingTop: 100,
+  }
 });
