@@ -10,6 +10,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import MatchPairs from "@/components/questions/match-pairs";
 import MultipleChoice from "@/components/questions/multiple-choice";
 import TrueFalse from "@/components/questions/true-false";
+import LectureCard from "@/components/questions/lecture-card";
 import { getCourse } from "@/data/courses";
 
 export default function CourseScreen() {
@@ -67,17 +68,7 @@ export default function CourseScreen() {
       case "match-pairs":
         return <MatchPairs key={question.id} question={question} onComplete={handleComplete} />;
       case "lecture":
-        // TODO: replace with <LectureCard key={question.id} question={question} onComplete={...} />
-        // once lecture-card.tsx is built. Lectures skip handleComplete so they don't count as score.
-        return (
-          <View key={question.id} style={styles.center}>
-            <Text style={styles.title}>{question.title}</Text>
-            <Text style={styles.body}>{question.body}</Text>
-            <Pressable style={styles.button} onPress={() => setIndex(index + 1)} accessibilityRole="button">
-              <Text style={styles.buttonText}>Continue</Text>
-            </Pressable>
-          </View>
-        );
+        return <LectureCard key={question.id} question={question} onComplete={handleComplete} />;
     }
   }
 
