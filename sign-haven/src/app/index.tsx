@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
 
 import { CourseNode } from "@/components/map/course-nod";
 import { courses } from "@/data/courses";
@@ -12,30 +12,32 @@ import { courses } from "@/data/courses";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      
-      <Link href="/three-test" style={styles.testLink}>
+    // contentInsetAdjustmentBehavior="automatic": iOS measures the see-through
+    // header bar and starts the content just below it (no hard-coded padding).
+    <ScrollView
+      style={styles.container}
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.courseMap}
+    >
+      {/* TEMP: link to the 3D test screen. Remove when done testing. */}
+      <Link href="/three-test">
         <Text style={styles.testLinkText}>Open 3D test</Text>
       </Link>
 
-      <ScrollView style={styles.courseMap}>
-        {courses.map((course) => <CourseNode key={course.id} course={course} />)}
-      </ScrollView>
-    </View>
+      {courses.map((course) => <CourseNode key={course.id} course={course} />)}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
+  // A ScrollView lays out its children with contentContainerStyle, not style.
   courseMap: {
-    paddingTop: 100,
-  },
-  testLink: {
-    marginTop: 16,
+    alignItems: "center",
+    gap: 32,
+    paddingVertical: 24,
   },
   testLinkText: {
     color: "#208AEF",
