@@ -68,7 +68,7 @@ export default function CourseScreen() {
       case "match-pairs":
         return <MatchPairs key={question.id} question={question} onComplete={handleComplete} />;
       case "lecture":
-        return <LectureCard key={question.id} question={question} onComplete={handleComplete} />;
+        return <LectureCard key={question.id} question={question} onComplete={() => setIndex(index + 1)} />;
     }
   }
 

@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { CourseNode } from "@/components/map/course-nod";
@@ -12,6 +13,11 @@ import { courses } from "@/data/courses";
 export default function Index() {
   return (
     <View style={styles.container}>
+      
+      <Link href="/three-test" style={styles.testLink}>
+        <Text style={styles.testLinkText}>Open 3D test</Text>
+      </Link>
+
       <ScrollView style={styles.courseMap}>
         {courses.map((course) => <CourseNode key={course.id} course={course} />)}
       </ScrollView>
@@ -27,5 +33,13 @@ const styles = StyleSheet.create({
   },
   courseMap: {
     paddingTop: 100,
-  }
+  },
+  testLink: {
+    marginTop: 16,
+  },
+  testLinkText: {
+    color: "#208AEF",
+    fontSize: 16,
+    fontWeight: "600",
+  },
 });
